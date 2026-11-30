@@ -532,6 +532,26 @@ def format_glucose(
     return f"{text} {unit}" if with_unit else text
 
 
+_THRESHOLD_LABELS = {"54": 54, "60": 60, "70": 70, "140": 140, "180": 180, "250": 250}
+_THRESHOLD_RE = re.compile(r"(?<![\d.])(54|60|70|140|180|250)(?![\d.])")
+
+
+def localize_thresholds(label: str) -> str:
+    """
+    Rewrite mg/dL thresholds in a metric label for the current display unit.
+
+    In mg/dL the label is returned unchanged; in mmol/L every known threshold
+    (54, 60, 70, 140, 180, 250) is converted, so ``"TIR 70-180"`` becomes
+    ``"TIR 3.9-10.0"`` and ``"TBR <70"`` becomes ``"TBR <3.9"``.
+    """
+    if get_display_unit() == UNIT_MGDL:
+        return label
+    return _THRESHOLD_RE.sub(
+        lambda m: format_glucose(_THRESHOLD_LABELS[m.group(1)], with_unit=False),
+        label,
+    )
+
+
 # Candidate tick spacings, per unit, from finest to coarsest.
 _TICK_STEPS = {
     UNIT_MGDL: (0.2, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200),

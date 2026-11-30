@@ -50,7 +50,7 @@ from src.config import (
     CLASSIFICATION_LLH,
 )
 from src.config.figure_config import AGP_Y_MIN, AGP_Y_MAX
-from src.utils.unit_conversion import format_glucose, glucose_unit_label
+from src.utils.unit_conversion import format_glucose, glucose_unit_label, localize_thresholds
 from src.visualization.glucose_axis import apply_glucose_axis, glucose_cell
 
 from src.visualization.colors import (
@@ -532,7 +532,7 @@ def plot_metrics_table(ax, metrics_a: dict, metrics_b: dict,
             "n\nH", "n\nSLH", "n\nLLH",
             f"Mean\n({glucose_unit_label()})", f"Median\n({glucose_unit_label()})",
             f"SD\n({glucose_unit_label()})", "CV\n(%)",
-            "TIR 70-180\n(%)", "TAR >180\n(%)", "TAR >250\n(%)", "TBR <70\n(%)",
+            *[localize_thresholds(c) for c in ("TIR 70-180\n(%)", "TAR >180\n(%)", "TAR >250\n(%)", "TBR <70\n(%)")],
         ]
         row_a = [
             n_total_a, counts_a[CLASSIFICATION_SLH], counts_a[CLASSIFICATION_LLH],
@@ -557,7 +557,7 @@ def plot_metrics_table(ax, metrics_a: dict, metrics_b: dict,
             "n_episodes",
             f"Mean\n({glucose_unit_label()})", f"Median\n({glucose_unit_label()})",
             f"SD\n({glucose_unit_label()})", "CV\n(%)",
-            "TIR 70-180\n(%)", "TAR >180\n(%)", "TAR >250\n(%)", "TBR <70\n(%)",
+            *[localize_thresholds(c) for c in ("TIR 70-180\n(%)", "TAR >180\n(%)", "TAR >250\n(%)", "TBR <70\n(%)")],
         ]
         row_a = [
             n_total_a,
